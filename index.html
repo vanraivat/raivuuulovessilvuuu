@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Raivat ❤️ Silvy</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* {
+  font-family: 'Poppins', sans-serif;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  background: radial-gradient(circle at top, #ffb6c1, #ff6f91);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.container {
+  background: rgba(255,255,255,0.97);
+  padding: 40px;
+  border-radius: 35px;
+  text-align: center;
+  box-shadow: 0 40px 80px rgba(0,0,0,0.25);
+  max-width: 95%;
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+h1 {
+  color: #ff1744;
+  font-size: 2.4rem;
+  margin-bottom: 10px;
+}
+
+.poetry {
+  font-size: 1.15rem;
+  color: #ff4d6d;
+  min-height: 50px;
+  margin-bottom: 30px;
+  transition: opacity 0.3s ease;
+}
+
+.buttons {
+  position: relative;
+  height: 190px;
+}
+
+button {
+  position: absolute;
+  padding: 16px 36px;
+  font-size: 1.25rem;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+#yes {
+  left: 15%;
+  background: #ff1744;
+  color: white;
+  box-shadow: 0 20px 40px rgba(255, 23, 68, 0.5);
+  animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+#no {
+  left: 55%;
+  background: #ffd1dc;
+  color: #ff1744;
+  box-shadow: 0 10px 30px rgba(255, 20, 80, 0.4);
+}
+
+.floating-heart {
+  position: fixed;
+  font-size: 20px;
+  animation: rise 6s linear infinite;
+  opacity: 0.7;
+}
+
+@keyframes rise {
+  from { transform: translateY(100vh); opacity: 0; }
+  to { transform: translateY(-10vh); opacity: 1; }
+}
+
+canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="confetti"></canvas>
+
+<div class="container" id="box">
+  <h1>Silvy, will you be my Valentine? 💖</h1>
+  <div class="poetry" id="poetry">
+    Raivat’s heart has been yours long before this moment 💘
+  </div>
+
+  <div class="buttons">
+    <button id="yes">YES 💕</button>
+    <button id="no">No 😐</button>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const poetry = document.getElementById("poetry");
+const box = document.getElementById("box");
+
+let noCount = 0;
+let yesScale = 1;
+
+const noTexts = [
+  "No 😐","No 🥺","No 👉👈","I’m shy 😳",
+  "Why you so cute 💗","Stop looking at me 😭",
+  "Okay maybe 😵‍💫","I’m blushing 🥰"
+];
+
+const poeticLines = [
+  "I love you baby, endlessly and loudly ❤️",
+  "Silvy, every version of me chooses you 💫",
+  "My days begin and end with your thought 💭",
+  "Loving you feels like destiny doing its thing ✨",
+  "You are my calm and my chaos 💞",
+  "Raivat + Silvy sounds like forever 💍",
+  "If love was a place, I’d live in your smile 🌸"
+];
+
+function dodgeNo() {
+  const x = Math.random() * 70;
+  const y = Math.random() * 65;
+  noBtn.style.left = x + "%";
+  noBtn.style.top = y + "%";
+
+  noCount++;
+  noBtn.textContent = noTexts[noCount % noTexts.length];
+  noBtn.style.borderRadius = 50 + noCount * 3 + "px";
+  noBtn.style.transform = `scale(${1 + noCount * 0.06})`;
+  noBtn.style.background = `hsl(${330 + noCount * 4},100%,88%)`;
+  noBtn.style.boxShadow = `0 0 35px rgba(255,20,80,${0.4 + noCount*0.05})`;
+
+  poetry.style.opacity = 0;
+  setTimeout(() => {
+    poetry.textContent = poeticLines[noCount % poeticLines.length];
+    poetry.style.opacity = 1;
+  }, 200);
+
+  yesScale += 0.15;
+  yesBtn.style.transform = `scale(${yesScale})`;
+}
+
+["mouseenter","mousedown","touchstart","click"].forEach(evt =>
+  noBtn.addEventListener(evt, dodgeNo)
+);
+
+yesBtn.addEventListener("click", () => {
+  box.innerHTML = `
+    <h1>I LOVE YOU SILVY ❤️</h1>
+    <p style="font-size:1.3rem;color:#ff3366">
+      You’re my today, my tomorrow, my always 💘
+    </p>
+    <p style="margin-top:20px;font-size:1.1rem">
+      — Forever yours,<br><b>Raivat</b> 💍
+    </p>
+  `;
+
+  box.style.animation = "shake 0.4s infinite";
+
+  const end = Date.now() + 10000;
+  (function explode() {
+    confetti({
+      particleCount: 18,
+      spread: 90,
+      origin: { x: Math.random(), y: Math.random() },
+      emojis: ['❤️','💖','💘','🥰','😍','🎉','💞']
+    });
+    if (Date.now() < end) requestAnimationFrame(explode);
+  })();
+});
+
+function spawnHeart() {
+  const heart = document.createElement("div");
+  heart.className = "floating-heart";
+  heart.textContent = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = 16 + Math.random() * 20 + "px";
+  heart.style.animationDuration = 4 + Math.random() * 4 + "s";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 8000);
+}
+setInterval(spawnHeart, 500);
+</script>
+
+</body>
+</html>
